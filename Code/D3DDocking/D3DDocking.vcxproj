@@ -114,7 +114,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;BT_PLATFORM_WINDOWS;BT_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <LanguageStandard>stdcpp17</LanguageStandard>
+      <LanguageStandard>stdcpp20</LanguageStandard>
       <AdditionalIncludeDirectories>Source;..\Berta\Source;..\D3DExample\Dependencies\D3D12MA;..\D3DExample\Dependencies\d3dx12;..\D3DExample\Dependencies\DirectXTex\include;..\D3DExample\Dependencies\SimpleMath;..\D3DExample\Dependencies;..\D3DExample\Dependencies\dxc;..\D3DExample\Dependencies\DirectXTex\include\Shaders\Compiled</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
@@ -131,7 +131,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;BT_PLATFORM_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <LanguageStandard>stdcpp17</LanguageStandard>
+      <LanguageStandard>stdcpp20</LanguageStandard>
       <AdditionalIncludeDirectories>Source;..\Berta\Source;..\D3DExample\Dependencies\D3D12MA;..\D3DExample\Dependencies\d3dx12;..\D3DExample\Dependencies\DirectXTex\include;..\D3DExample\Dependencies\SimpleMath;..\D3DExample\Dependencies;..\D3DExample\Dependencies\dxc;..\D3DExample\Dependencies\DirectXTex\include\Shaders\Compiled</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
