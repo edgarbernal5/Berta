@@ -8,6 +8,7 @@
 #define BT_PAINT_API_HEADER
 
 #include <string>
+#include <string_view>
 
 #include "WindowAPI.h"
 #include "Berta/Core/Base.h"
@@ -80,7 +81,7 @@ namespace Berta
 
 			bool operator==(const RootPaintNativeHandle& other) const
 			{
-				return RenderTarget == other.RenderTarget && NativeHandle != other.NativeHandle;
+				return RenderTarget == other.RenderTarget && NativeHandle == other.NativeHandle;
 			}
 
 			bool operator!=(const RootPaintNativeHandle& other) const
@@ -107,7 +108,7 @@ namespace Berta
 #endif
 
 		};
-
+		RootPaintNativeHandle CreateRootPaintHandle(NativeWindowHandle windowHandle, Size size);
 		Size GetPaintHandleSize(PaintNativeHandle* handle);
 		
 		Size GetTextExtentSize(PaintNativeHandle* handle, const std::string& wstr);

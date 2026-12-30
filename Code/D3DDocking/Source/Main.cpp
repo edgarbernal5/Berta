@@ -13,6 +13,7 @@
 
 #include <D3D12Lite.h>
 #include <iostream>
+#include <filesystem>
 
 struct TreeItemData
 {

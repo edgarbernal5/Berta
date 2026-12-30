@@ -7,6 +7,8 @@
 #include "btpch.h"
 #include "IconImageAttributes.h"
 
+#include <filesystem>
+
 namespace Berta
 {
 	/*
@@ -86,7 +88,7 @@ namespace Berta
 
 		if (!hIcon)
 		{
-			BT_CORE_ERROR << "Failed to load icon: " << GetLastError() << std::endl;
+			BT_CORE_ERROR("Failed to load icon: {}", ::GetLastError());
 		}
 		m_hIcon = hIcon;
 	}

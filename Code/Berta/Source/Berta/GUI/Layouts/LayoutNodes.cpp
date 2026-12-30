@@ -47,7 +47,7 @@ namespace Berta
 		SetProperty("LayoutWeight", Berta::Dimension{ newWeight, Berta::DimensionUnit::Percentage });
 
 		// Si el nodo además tenía una propiedad estática del script original, 
-		// la actualizamos en cascada para mantener coherencia si se redimensiona la ventana de Bruno
+		// la actualizamos en cascada para mantener coherencia si se redimensiona la ventana
 		if (auto* staticDim = TryGetProperty<Berta::Dimension>(propName))
 		{
 			staticDim->unit = Berta::DimensionUnit::Percentage;

@@ -131,28 +131,28 @@ public:
 
 		m_treeBox.GetEvents().ItemDblClick.Connect([this](const Berta::ArgTreeBox& args)
 			{
-				BT_CORE_TRACE << " - tree box item dbl click event: " << Berta::StringUtils::WideToUTF8(args.Item.GetText()) << std::endl;
+				BT_CORE_TRACE(" - tree box item dbl click event: {}", Berta::StringUtils::WideToUTF8(args.Item.GetText()));
 			});
 		m_treeBox.GetEvents().Selected.Connect([this](const Berta::ArgTreeBoxSelection& args)
 			{
-				BT_CORE_TRACE << " - tree box selected event: " << args.Items.size() << std::endl;
+				BT_CORE_TRACE(" - tree box selected event: {}", args.Items.size());
 			});
 		
 		m_treeBox.GetEvents().DragStart.Connect([this](const Berta::ArgTreeDragDrop& args)
 			{
-				BT_CORE_TRACE << " - tree box drag start: " << Berta::StringUtils::WideToUTF8(args.DraggedItem.GetText()) << std::endl;
+				BT_CORE_TRACE(" - tree box drag start: {}", Berta::StringUtils::WideToUTF8(args.DraggedItem.GetText()));
 			});
 		m_treeBox.GetEvents().DragOver.Connect([this](const Berta::ArgTreeDragDrop& args)
 			{
-				BT_CORE_TRACE << " - tree box drag over: " << Berta::StringUtils::WideToUTF8(args.DraggedItem.GetText()) << std::endl;
+				BT_CORE_TRACE(" - tree box drag over: {}", Berta::StringUtils::WideToUTF8(args.DraggedItem.GetText()));
 			});
 		m_treeBox.GetEvents().BeforeDrop.Connect([this](const Berta::ArgTreeDragDrop& args)
 			{
-				BT_CORE_TRACE << " - tree box before over: " << Berta::StringUtils::WideToUTF8(args.DraggedItem.GetText()) << ". target " << Berta::StringUtils::WideToUTF8(args.TargetItem.GetText()) << std::endl;
+				BT_CORE_TRACE(" - tree box before over: {}. target {}", Berta::StringUtils::WideToUTF8(args.DraggedItem.GetText()), Berta::StringUtils::WideToUTF8(args.TargetItem.GetText()));
 			});
 		m_treeBox.GetEvents().NodeMoved.Connect([this](const Berta::ArgTreeDragDrop& args)
 			{
-				BT_CORE_TRACE << " - tree box node moved: " << Berta::StringUtils::WideToUTF8(args.DraggedItem.GetText()) << ". target " << Berta::StringUtils::WideToUTF8(args.TargetItem.GetText()) << std::endl;
+				BT_CORE_TRACE(" - tree box node moved: {}. target {}", Berta::StringUtils::WideToUTF8(args.DraggedItem.GetText()), Berta::StringUtils::WideToUTF8(args.TargetItem.GetText()));
 			});
 	}
 
@@ -328,7 +328,7 @@ public:
 
 		m_slider.GetEvents().ValueChanged.Connect([this](const Berta::ArgSlider& args)
 			{
-				BT_CORE_TRACE << " -- Slider = " << args.Value << std::endl;
+				BT_CORE_TRACE(" -- Slider = {}", args.Value);
 				m_thumbListBox.SetThumbnailSize(m_thumbnailSizes[args.Value]);
 			});
 

@@ -7,6 +7,8 @@
 #include "btpch.h"
 #include "PaintAPI.h"
 
+#include <comdef.h>
+
 namespace Berta
 {
 	PaintNativeHandle::~PaintNativeHandle()
@@ -25,6 +27,42 @@ namespace Berta
 		}
 		
 		m_metricsCached = false;
+#endif
+	}
+
+	API::RootPaintNativeHandle API::CreateRootPaintHandle(NativeWindowHandle windowHandle,Size size)
+	{
+#ifdef BT_PLATFORM_WINDOWS
+		API::RootPaintNativeHandle nativeResult;
+		auto rtProps = D2D1::RenderTargetProperties();
+		rtProps.dpiX = BT_APPLICATION_DPI;
+		rtProps.dpiY = BT_APPLICATION_DPI;
+
+		D2D1_PIXEL_FORMAT pixelFormat = D2D1::PixelFormat
+		(
+			DXGI_FORMAT_B8G8R8A8_UNORM,
+			D2D1_ALPHA_MODE_PREMULTIPLIED
+		);
+		rtProps.pixelFormat = pixelFormat;
+
+		auto hr = DirectX::D2DModule::GetInstance().GetFactory()->CreateHwndRenderTarget
+		(
+			rtProps,
+			D2D1::HwndRenderTargetProperties
+			(
+				windowHandle.Handle, 
+				D2D1::SizeU(size.Width, size.Height)
+			), &nativeResult.RenderTarget
+		);
+
+		if (FAILED(hr))
+		{
+			_com_error err(hr);
+			BT_CORE_ERROR("Error creating render target hwnd. err.ErrorMessage() = {}", StringUtils::WideToUTF8(err.ErrorMessage()));
+		}
+		return nativeResult;
+#else
+		return {};
 #endif
 	}
 
@@ -122,8 +160,11 @@ namespace Berta
 	Size API::GetTextExtentSize(PaintNativeHandle* handle, std::wstring_view wstr)
 	{
 #ifdef BT_PLATFORM_WINDOWS
-		if (wstr.empty()) return {};
-
+		if (wstr.empty()) 
+		{
+			return {};
+		}
+		
 		IDWriteTextLayout* textLayout = nullptr;
 		HRESULT hr = DirectX::D2DModule::GetInstance().GetWriteFactory()->CreateTextLayout
 		(

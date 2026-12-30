@@ -67,7 +67,7 @@ namespace Berta
 
 		void Reactor::KeyChar(Graphics& graphics, const ArgKeyboard& args)
 		{
-			BT_CORE_DEBUG << "key char: " << (int)args.Key << ". " << std::endl;
+			BT_CORE_DEBUG("key char: {}.", (int)args.Key);
 			if (m_textEditor->OnKeyChar(args))
 			{
 				GUI::CaptionWindow(m_control->Handle(), m_textEditor->GetContent());

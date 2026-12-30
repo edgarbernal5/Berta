@@ -67,7 +67,7 @@ namespace Berta
 		}
 		else
 		{
-			BT_CORE_ERROR << "Failed to load variant: " << path << std::endl;
+			BT_CORE_ERROR("Failed to load variant: {}", path);
 		}
 	}
 
@@ -166,7 +166,7 @@ void BasicImageAttributes::DrawInternal(const Rectangle& sourceRect, Graphics& d
 
 			if (FAILED(hr))
 			{
-				BT_CORE_ERROR << "Failed to create bitmap." << std::endl;
+				BT_CORE_ERROR("Failed to create bitmap.");
 				return;
 			}
 			cacheEntry.CachedScale = actualScale;

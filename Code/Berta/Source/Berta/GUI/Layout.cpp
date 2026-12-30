@@ -11,7 +11,6 @@
 #include "Berta/GUI/Window.h"
 #include "Berta/GUI/Layouts/LayoutNodes.h"
 #include "Berta/Controls/Form.h"
-#include "Berta/Paint/DrawBatchActivator.h"
 #include "Berta/GUI/Layouts/LayoutParser.h"
 #include "Berta/GUI/Layouts/Lexer.h"
 
@@ -182,9 +181,7 @@ namespace Berta
 		{
 			return;
 		}
-		//TODO:
-		DrawBatchActivator drawBatch(m_owner->RootWindow);
-
+		
 		m_rootNode->SetArea(area.ToRectangle());
 		m_rootNode->CalculateAreas();
 
@@ -256,7 +253,7 @@ namespace Berta
 		{
 			return;
 		}
-		BT_CORE_TRACE << "Parse completed." << std::endl;
+		BT_CORE_TRACE("Parse completed.");
 
 		m_rootNode = std::move(rootNode);
 		m_rootNode->SetOwnerWindow(m_owner);
@@ -316,7 +313,7 @@ namespace Berta
 
 	void Layout::HandleFloat(DockPaneLayoutNode* const& node)
 	{
-		BT_CORE_TRACE << "HandleFloat id=" << node->GetId() << std::endl;
+		BT_CORE_TRACE("HandleFloat id={}.", node->GetId());
 		node->SetOwnerWindow(node->m_dockArea->m_nativeContainer->Handle());
 
 		if (DoFloat(node))
@@ -351,7 +348,7 @@ namespace Berta
 		{
 			if (DoDock(node, paneOrDock, dockPosition))
 			{
-				BT_CORE_TRACE << " - DoDock." << std::endl;
+				BT_CORE_TRACE(" - DoDock.");
 				m_dragDropCtx.lockPaneIndicators = true;
 				m_dragDropCtx.lastTargetNode = paneOrDock;
 				Apply();
@@ -370,7 +367,7 @@ namespace Berta
 			if (DoFloat(node))
 			{
 				m_dragDropCtx.lastTargetNode = nullptr;
-				BT_CORE_TRACE << " - DoFloat." << std::endl;
+				BT_CORE_TRACE(" - DoFloat.");
 				m_dragDropCtx.dockPanelTarget.reset();
 
 				Apply();
@@ -386,7 +383,7 @@ namespace Berta
 
 	void Layout::HandleMoveStopped(DockPaneLayoutNode* const& node)
 	{
-		BT_CORE_TRACE << "HandleStop id=" << node->GetId() << std::endl;
+		BT_CORE_TRACE("HandleStop id={}", node->GetId());
 		
 		node->m_dockArea->ExitSizeMove();
 		

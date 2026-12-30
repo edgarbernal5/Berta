@@ -113,6 +113,7 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;BT_PLATFORM_WINDOWS;BT_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalOptions>/Zc:__cplusplus /Zc:preprocessor %(AdditionalOptions)</AdditionalOptions>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>btpch.h</PrecompiledHeaderFile>
       <AdditionalIncludeDirectories>Source;Dependencies\stb\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
@@ -135,6 +136,7 @@
       <ConformanceMode>true</ConformanceMode>
       <AdditionalIncludeDirectories>Source;Dependencies\stb\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalOptions>/Zc:__cplusplus /Zc:preprocessor %(AdditionalOptions)</AdditionalOptions>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>btpch.h</PrecompiledHeaderFile>
     </ClCompile>
@@ -172,6 +174,9 @@
     <ClInclude Include="Source\Berta\Controls\TextEditors\SingleLineEditor.h" />
     <ClInclude Include="Source\Berta\Controls\TextEditors\TextInputCore.h" />
     <ClInclude Include="Source\Berta\Controls\Tooltips\TooltipForm.h" />
+    <ClInclude Include="Source\Berta\Core\Logging\LogFormatters.h" />
+    <ClInclude Include="Source\Berta\Core\Logging\LogSinks.h" />
+    <ClInclude Include="Source\Berta\Core\Logging\LogTypes.h" />
     <ClInclude Include="Source\Berta\Core\ObjectPool.h" />
     <ClInclude Include="Source\Berta\Core\ScopedTimer.h" />
     <ClInclude Include="Source\Berta\API\PaintAPI.h" />
@@ -193,7 +198,6 @@
     <ClInclude Include="Source\Berta\GUI\ThemeManager.h" />
     <ClInclude Include="Source\Berta\GUI\TooltipManager.h" />
     <ClInclude Include="Source\Berta\GUI\UIRendererCoordinator.h" />
-    <ClInclude Include="Source\Berta\Paint\DrawBatchActivator.h" />
     <ClInclude Include="Source\Berta\Paint\EnumTypes.h" />
     <ClInclude Include="Source\Berta\Paint\ImageProcessor.h" />
     <ClInclude Include="Source\Berta\Controls\CheckBox.h" />
@@ -273,6 +277,8 @@
     <ClCompile Include="Source\Berta\Controls\TextEditors\SingleLineEditor.cpp" />
     <ClCompile Include="Source\Berta\Controls\TextEditors\TextInputCore.cpp" />
     <ClCompile Include="Source\Berta\Controls\Tooltips\TooltipForm.cpp" />
+    <ClCompile Include="Source\Berta\Core\Assert.cpp" />
+    <ClCompile Include="Source\Berta\Core\Logging\LogSinks.cpp" />
     <ClCompile Include="Source\Berta\Core\ScopedTimer.cpp" />
     <ClCompile Include="Source\Berta\API\PaintAPI.cpp" />
     <ClCompile Include="Source\Berta\Controls\CheckBox.cpp" />
@@ -294,7 +300,6 @@
     <ClCompile Include="Source\Berta\GUI\TooltipManager.cpp" />
     <ClCompile Include="Source\Berta\GUI\UIRendererCoordinator.cpp" />
     <ClCompile Include="Source\Berta\GUI\Layout.cpp" />
-    <ClCompile Include="Source\Berta\Paint\DrawBatchActivator.cpp" />
     <ClCompile Include="Source\Berta\Paint\ImageProcessor.cpp" />
     <ClCompile Include="Source\Berta\Paint\Images\BasicImageAttributes.cpp" />
     <ClCompile Include="Source\Berta\Controls\ListBox.cpp" />

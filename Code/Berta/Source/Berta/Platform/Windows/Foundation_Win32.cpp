@@ -19,7 +19,6 @@
 
 #include "Berta/Controls/Menu.h"
 #include "Berta/Controls/MenuBar.h"
-#include "Berta/Paint/DrawBatchActivator.h"
 
 #include <windowsx.h> // Necesario para GET_X_LPARAM y GET_Y_LPARAM
 
@@ -51,7 +50,7 @@ namespace Berta
 		{
 			return;
 		}
-		BT_CORE_DEBUG << finalStr << std::endl;
+		BT_CORE_DEBUG(finalStr);
 	}
 
 	LRESULT CALLBACK Foundation_WndProc(HWND hWnd, uint32_t message, WPARAM wParam, LPARAM lParam);
@@ -70,7 +69,7 @@ namespace Berta
 	Foundation::Foundation()
 	{
 		InitializeCore();
-		BT_CORE_TRACE << "Foundation init..." << std::endl;
+		BT_CORE_TRACE("Foundation init...");
 
 		//TODO: proper way of implementing dpi awareness.
 		//JustCtrl_Init(): pGetDpiForSystem, pGetDpiForWindow...
@@ -95,9 +94,9 @@ namespace Berta
 			wcex.lpszClassName = L"BertaInternalClass";
 			wcex.hIconSm = LoadIconW(wcex.hInstance, L"IDI_ICON");
 
-			if (!RegisterClassExW(&wcex))
+			if (!::RegisterClassExW(&wcex))
 			{
-				BT_CORE_ERROR << "RegisterClassExW Failed." << std::endl;
+				BT_CORE_ERROR("RegisterClassExW Failed.");
 				return;
 			}
 		}
@@ -113,9 +112,9 @@ namespace Berta
 			wcex.lpszClassName = L"BertaNestedInternalClass";
 			//wcex.hIconSm = LoadIconW(wcex.hInstance, L"IDI_ICON");
 
-			if (!RegisterClassExW(&wcex))
+			if (!::RegisterClassExW(&wcex))
 			{
-				BT_CORE_ERROR << "RegisterClassExW Failed." << std::endl;
+				BT_CORE_ERROR("RegisterClassExW Failed.");
 				return;
 			}
 		}
@@ -123,10 +122,10 @@ namespace Berta
 
 	Foundation::~Foundation()
 	{
-		BT_CORE_TRACE << "Releasing foundation..." << std::endl;
+		BT_CORE_TRACE("Releasing foundation...");
 
-		UnregisterClass(L"BertaInternalClass", g_hModuleInstance);
-		UnregisterClass(L"BertaNestedInternalClass", g_hModuleInstance);
+		::UnregisterClass(L"BertaInternalClass", g_hModuleInstance);
+		::UnregisterClass(L"BertaNestedInternalClass", g_hModuleInstance);
 		g_hModuleInstance = nullptr;
 
 		ShutdownCore();
@@ -409,7 +408,6 @@ namespace Berta
 		auto& rootFocusedWindow = rootWindowData->Focused;
 		auto& rootReleasedWindow = rootWindowData->Released;
 
-		DrawBatchActivator drawBatch(nativeWindow);
 		Foundation::RootGuard rootGuard(nativeWindow);
 
 		//ver lecui para manejar bien los mensajes.
@@ -490,8 +488,7 @@ namespace Berta
 					argVisibility.IsVisible = isVisible;
 					nativeWindow->Events->Visibility.Emit(argVisibility);
 
-					auto targetWindow = isVisible ? nativeWindow : nativeWindow->FindFirstNonPanelAncestor();
-					if (targetWindow)
+					if (auto targetWindow = isVisible ? nativeWindow : nativeWindow->FindFirstNonPanelAncestor())
 					{
 						API::RefreshWindow(nativeWindowHandle);
 					}
@@ -593,7 +590,7 @@ namespace Berta
 						auto hr = nativeWindow->RootPaintHandle.RenderTarget->Resize(D2D1::SizeU(newSize.Width, newSize.Height));
 						if (FAILED(hr))
 						{
-							BT_CORE_ERROR << "Error while resizing HWND render target." << std::endl;
+							BT_CORE_ERROR("Error while resizing HWND render target.");
 						}
 					}
 					

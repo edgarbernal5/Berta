@@ -15,13 +15,13 @@ namespace Berta
 	{
 		Log::Initialize();
 
-		BT_CORE_TRACE << "Berta Framework " << BERTA_BUILD_ID << std::endl;
-		BT_CORE_TRACE << "Initializing..." << std::endl;
+		BT_CORE_TRACE("Berta Framework {}", BERTA_BUILD_ID ) ;
+		BT_CORE_TRACE("Initializing...") ;
 	}
 
 	void ShutdownCore()
 	{
-		BT_CORE_TRACE << "Shutting down... " << std::endl;
+		BT_CORE_TRACE("Shutting down... ");
 
 		Log::Shutdown();
 	}

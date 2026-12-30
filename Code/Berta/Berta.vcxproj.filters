@@ -52,6 +52,9 @@
     <Filter Include="Source\Berta\Controls\Buttons">
       <UniqueIdentifier>{e3473cb4-931b-4844-8759-29a637185e54}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source\Berta\Core\Logging">
+      <UniqueIdentifier>{20c2b3f6-aa3e-4e15-9a24-f63b68c07996}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\btpch.h">
@@ -261,9 +264,6 @@
     <ClInclude Include="Source\Berta\Controls\Properties\PropertyGridFieldStringButton.h">
       <Filter>Source\Berta\Controls\Properties</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Berta\Paint\DrawBatchActivator.h">
-      <Filter>Source\Berta\Paint</Filter>
-    </ClInclude>
     <ClInclude Include="Source\Berta\GUI\LassoSelection.h">
       <Filter>Source\Berta\GUI</Filter>
     </ClInclude>
@@ -374,6 +374,15 @@
     </ClInclude>
     <ClInclude Include="Source\Berta\Paint\EnumTypes.h">
       <Filter>Source\Berta\Paint</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Berta\Core\Logging\LogFormatters.h">
+      <Filter>Source\Berta\Core\Logging</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Berta\Core\Logging\LogSinks.h">
+      <Filter>Source\Berta\Core\Logging</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Berta\Core\Logging\LogTypes.h">
+      <Filter>Source\Berta\Core\Logging</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -536,9 +545,6 @@
     <ClCompile Include="Source\Berta\Controls\Properties\PropertyGridFieldStringButton.cpp">
       <Filter>Source\Berta\Controls\Properties</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Berta\Paint\DrawBatchActivator.cpp">
-      <Filter>Source\Berta\Paint</Filter>
-    </ClCompile>
     <ClCompile Include="Source\Berta\GUI\LassoSelection.cpp">
       <Filter>Source\Berta\GUI</Filter>
     </ClCompile>
@@ -613,6 +619,12 @@
     </ClCompile>
     <ClCompile Include="Source\Berta\Paint\Images\ExternalTextureAttributes.cpp">
       <Filter>Source\Berta\Paint\Images</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Berta\Core\Assert.cpp">
+      <Filter>Source\Berta\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Berta\Core\Logging\LogSinks.cpp">
+      <Filter>Source\Berta\Core\Logging</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

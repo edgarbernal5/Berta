@@ -677,7 +677,7 @@ namespace Berta
 			if (i < currentStart || i >= currentEnd)
 			{
 				ArgThumbListBoxItemVisibility arguments{ i, false };
-				BT_CORE_DEBUG << " - visibility item = " << i << ". visible=false. "<< std::endl;
+				BT_CORE_DEBUG(" - visibility item = {}. visible=false.", i);
 				m_events->ItemVisibility.Emit(arguments);
 			}
 		}
@@ -687,7 +687,7 @@ namespace Berta
 			if (i < m_lastVisibleStart || i >= m_lastVisibleEnd)
 			{
 				ArgThumbListBoxItemVisibility arguments{ i, true };
-				BT_CORE_DEBUG << " - visibility item = " << i << ". visible=true" << std::endl;
+				BT_CORE_DEBUG(" - visibility item = {}. visible=true.", i);
 				m_events->ItemVisibility.Emit(arguments);
 			}
 		}

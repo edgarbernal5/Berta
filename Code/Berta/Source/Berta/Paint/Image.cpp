@@ -7,6 +7,8 @@
 #include "btpch.h"
 #include "Image.h"
 
+#include <filesystem>
+
 #include "Berta/Paint/Graphics.h"
 #include "Berta/Paint/Images/IconImageAttributes.h"
 #include "Berta/Paint/Images/BasicImageAttributes.h"

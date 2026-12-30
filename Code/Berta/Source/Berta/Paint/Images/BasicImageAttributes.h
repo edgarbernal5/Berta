@@ -7,6 +7,7 @@
 #ifndef BT_BASIC_IMAGE_ATTRIBUTES_HEADER
 #define BT_BASIC_IMAGE_ATTRIBUTES_HEADER
 
+#include <cstdint>
 #include <unordered_map>
 
 #if BT_PLATFORM_WINDOWS

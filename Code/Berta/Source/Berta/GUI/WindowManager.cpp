@@ -17,7 +17,7 @@
 #include <comdef.h>
 #endif
 
-#include <stack>
+#include <algorithm>
 
 #include "ScopedClip.h"
 
@@ -92,37 +92,12 @@ namespace Berta
 			window->DPI = windowResult.DPI;
 			window->DPIScaleFactor = LayoutUtils::CalculateDPIScaleFactor(windowResult.DPI);
 
-#ifdef BT_PLATFORM_WINDOWS
 			if (!isRenderForm)
 			{
-				auto rtProps = D2D1::RenderTargetProperties();
-				rtProps.dpiX = BT_APPLICATION_DPI;
-				rtProps.dpiY = BT_APPLICATION_DPI;
-
-				D2D1_PIXEL_FORMAT pixelFormat = D2D1::PixelFormat
-				(
-					DXGI_FORMAT_B8G8R8A8_UNORM,
-					D2D1_ALPHA_MODE_PREMULTIPLIED
-				);
-				rtProps.pixelFormat = pixelFormat;
-
-				auto hr = DirectX::D2DModule::GetInstance().GetFactory()->CreateHwndRenderTarget
-				(
-					rtProps,
-					D2D1::HwndRenderTargetProperties(windowResult.WindowHandle.Handle,
-					                                 D2D1::SizeU(windowResult.ClientSize.Width, windowResult.ClientSize.Height)),
-					&window->RootPaintHandle.RenderTarget
-				);
-
-				if (FAILED(hr))
-				{
-					_com_error err(hr);
-					BT_CORE_ERROR << "Error creating render target hwnd. err.ErrorMessage() = " << StringUtils::WideToUTF8(err.ErrorMessage()) << std::endl;
-				}
+				window->RootPaintHandle = API::CreateRootPaintHandle(windowResult.WindowHandle, windowResult.ClientSize);
 				window->RootPaintHandle.NativeHandle = windowResult.WindowHandle;
 			}
 			
-#endif
 			if (isNested)
 			{
 				window->Parent = parent;
@@ -211,7 +186,7 @@ namespace Berta
 		if (!window->IsNative())
 		{
 #if BT_DEBUG
-			BT_CORE_DEBUG << "    - Destroy. Window =" << window->Name << std::endl;
+			BT_CORE_DEBUG("    - Destroy. Window ={}" , window->Name);
 #else
 			BT_CORE_DEBUG << "    - Destroy." << std::endl;
 #endif
@@ -317,7 +292,7 @@ namespace Berta
 	void WindowManager::Capture(Window* window, bool redirectToChildren)
 	{
 #if BT_DEBUG
-		BT_CORE_TRACE << " - Capture / WindowPtr = " << (m_capture.WindowPtr ? m_capture.WindowPtr->Name : "nulo") << ". window " << (window ? window->Name : "nulo") << std::endl;
+		BT_CORE_TRACE(" - Capture / WindowPtr = {}. window {}", (m_capture.WindowPtr ? m_capture.WindowPtr->Name : "nulo") , (window ? window->Name : "nulo"));
 #else
 		//BT_CORE_TRACE << " - Capture / WindowPtr = " << m_capture.WindowPtr << ". window " << window << std::endl;
 #endif
@@ -344,9 +319,9 @@ namespace Berta
 	void WindowManager::ReleaseCapture(Window* window)
 	{
 #if BT_DEBUG
-		BT_CORE_TRACE << " - ReleaseCapture / WindowPtr = " << (m_capture.WindowPtr ? m_capture.WindowPtr->Name : "nulo") << ". window " << (window ? window->Name : "nulo") << std::endl;
+		BT_CORE_TRACE(" - ReleaseCapture / WindowPtr = {}. window {}" , (m_capture.WindowPtr ? m_capture.WindowPtr->Name : "nulo") , (window ? window->Name : "nulo"));
 #else
-		//BT_CORE_TRACE << " - ReleaseCapture / WindowPtr = " << m_capture.WindowPtr << ". window " << window << std::endl;
+		//BT_CORE_TRACE(" - ReleaseCapture / WindowPtr = {}. window ", m_capture.WindowPtr, window);
 #endif
 
 		if (m_capture.WindowPtr == window)

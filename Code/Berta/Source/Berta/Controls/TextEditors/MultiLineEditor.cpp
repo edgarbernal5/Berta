@@ -8,6 +8,8 @@
 #include "MultiLineEditor.h"
 
 #include <algorithm>
+#include <fstream>
+
 #include "Berta/API/PlatformAPI.h"
 #include "Berta/GUI/Caret.h"
 #include "Berta/GUI/Window.h"

@@ -113,7 +113,7 @@ namespace Berta
 			
 			if (!hwnd)
 			{
-				BT_CORE_ERROR << "CreateWindow Failed." << std::endl;
+				BT_CORE_ERROR("CreateWindow Failed.");
 
 				return {};
 			}
@@ -163,7 +163,7 @@ namespace Berta
 #ifdef BT_PLATFORM_WINDOWS
 			if (!::DestroyWindow(nativeHandle.Handle))
 			{
-				BT_CORE_ERROR << "DestroyWindow Failed. GetLastError() = " << ::GetLastError() <<  std::endl;
+				BT_CORE_ERROR("DestroyWindow Failed. GetLastError() = {}", ::GetLastError());
 			}
 #else
 #endif
@@ -395,7 +395,7 @@ namespace Berta
 			}
 			else if (!::ReleaseCapture())
 			{
-				BT_CORE_ERROR << "ReleaseCapture ::GetLastError() = " << ::GetLastError() << std::endl;
+				BT_CORE_ERROR("ReleaseCapture ::GetLastError() = {}", ::GetLastError());
 			}
 #endif
 		}

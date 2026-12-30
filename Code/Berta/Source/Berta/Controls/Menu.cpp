@@ -951,7 +951,7 @@ namespace Berta
 
 			if (FAILED(hr))
 			{
-				BT_CORE_ERROR << "Failed! Ensure layout with text " << Berta::StringUtils::WideToUTF8(text) << std::endl;
+				BT_CORE_ERROR("Failed! Ensure layout with text {}", Berta::StringUtils::WideToUTF8(text));
 			}
 #endif
 		}

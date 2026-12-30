@@ -16,7 +16,7 @@ namespace Berta::DirectX
 
 		if (FAILED(hr))
 		{
-			BT_CORE_ERROR << "Error creating D2D factory." << std::endl;
+			BT_CORE_ERROR("Error creating D2D factory.");
 		}
 
 		hr = DWriteCreateFactory(
@@ -27,7 +27,7 @@ namespace Berta::DirectX
 
 		if (FAILED(hr))
 		{
-			BT_CORE_ERROR << "Error creating D2D write factory." << std::endl;
+			BT_CORE_ERROR("Error creating D2D write factory.");
 		}
 	}
 

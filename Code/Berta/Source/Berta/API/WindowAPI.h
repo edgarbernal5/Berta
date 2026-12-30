@@ -8,10 +8,13 @@
 #define BT_WINDOW_API_HEADER
 
 #include <string>
+#include <functional>
 #include "Berta/Core/Base.h"
 #include "Berta/Core/BasicTypes.h"
 
+#ifdef BT_PLATFORM_WINDOWS
 #include "Berta/Platform/Windows/Messages.h"
+#endif
 
 namespace Berta
 {
@@ -80,8 +83,9 @@ namespace Berta
 		{
 #ifdef BT_PLATFORM_WINDOWS
 			HCURSOR Handle{ nullptr };
-			Cursor CursorType{ Cursor::Default };
+#else
 #endif
+			Cursor CursorType{ Cursor::Default };
 		};
 
 		NativeWindowResult CreateNativeWindow(NativeWindowHandle parentHandle, const Rectangle& rectangle, const FormStyle& formStyle, bool isNested);

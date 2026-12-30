@@ -145,7 +145,7 @@ namespace Berta
 
 			if (FAILED(hr))
 			{
-				BT_CORE_ERROR << "Error creating bitmap render target." << std::endl;
+				BT_CORE_ERROR("Error creating bitmap render target.");
 			}
 
 			m_targetRT = m_attributes->m_bitmapRT;
@@ -180,7 +180,7 @@ namespace Berta
 
 		if (FAILED(hr))
 		{
-			BT_CORE_ERROR << "Error building Font." << std::endl;
+			BT_CORE_ERROR("Error building Font.");
 			return;
 		}
 
@@ -280,7 +280,7 @@ namespace Berta
 		}
 		else
 		{
-			BT_CORE_ERROR << " Graphics / BitBlt" << std::endl;
+			BT_CORE_ERROR(" Graphics / BitBlt");
 		}
 #endif
 	}
@@ -1094,7 +1094,7 @@ namespace Berta
 			auto hr = destinationHandle.RenderTarget->EndDraw();
 			if (FAILED(hr))
 			{
-				BT_CORE_ERROR << "Error on Paste method, EndDraw()" << std::endl;
+				BT_CORE_ERROR("Error on Paste method, EndDraw()");
 				return;
 			}
 
@@ -1127,7 +1127,7 @@ namespace Berta
 		if (FAILED(hr))
 		{
 			_com_error err(hr);
-			BT_CORE_ERROR << "Error Bitmap EndDraw(). err.ErrorMessage() = " << StringUtils::WideToUTF8(err.ErrorMessage()) << std::endl;
+			BT_CORE_ERROR("Error Bitmap EndDraw(). err.ErrorMessage() = {}", StringUtils::WideToUTF8(err.ErrorMessage()));
 		}
 #endif
 	}
