@@ -21,7 +21,6 @@ namespace Berta
 	class Graphics;
 	struct ControlEvents;
 	struct ControlAppearance;
-	class DrawBatchActivator;
 
 	enum class WindowType
 	{
@@ -46,6 +45,11 @@ namespace Berta
 		Window(WindowType type) : Type(type) {}
 		~Window();
 
+		Window(const Window&) = delete;
+		Window& operator=(const Window&) = delete;
+		Window(Window&&) = delete;
+		Window& operator=(Window&&) = delete;
+		
 		WindowType Type;
 		API::NativeWindowHandle RootHandle{};
 		API::RootPaintNativeHandle RootPaintHandle{};
@@ -57,12 +61,12 @@ namespace Berta
 		std::wstring Title;
 		bool Visible{ false };
 		
-		Size ClientSize;
-		Point Position{};				//Local position relative to parent.
-		Point PositionRoot{};			//Absolute position relative to root window.
-		Size BorderSize;
-		Size MinSize;
-		Size MaxSize;
+		Size ClientSize{};
+		Point Position{};               // Local position relative to parent.
+		Point PositionRoot{};           // Absolute position relative to root window.
+		Size BorderSize{};
+		Size MinSize{};
+		Size MaxSize{};
 		uint32_t DPI{ 0 };
 		float DPIScaleFactor{ 1.0f };
 		Padding ClientPadding;
@@ -79,22 +83,20 @@ namespace Berta
 
 		Window* RootWindow{ nullptr };
 
-		struct Flags
+		struct WindowFlags
 		{
-			bool IsEnabled : 1;
-			bool IsDisposed : 1;
-			bool MakeActive : 1;
-			bool isUpdating : 1;
-			//bool isBatching : 1;
-			bool isQueuingBatch : 1;
-			bool IgnoreMouseFocus : 1;
-			bool AutoDraw : 1;
-			bool Borderless : 1;
-		} Flags { false };
+			bool IsEnabled : 1 { false };
+			bool IsDisposed : 1 { false };
+			bool MakeActive : 1 { false };
+			bool isUpdating : 1 { false };
+			bool isQueuingBatch : 1 { false };
+			bool IgnoreMouseFocus : 1 { false };
+			bool AutoDraw : 1 { false };
+			bool Borderless : 1 { false }; // TODO
+		} Flags{};
 
 		std::wstring TooltipText;
 		int DeferredCounter{ 0 };
-		DrawBatchActivator* DrawBatch{ nullptr };
 
 		Window* MakeTargetWhenInactive{ nullptr };
 
@@ -117,32 +119,40 @@ namespace Berta
 
 		uint32_t ToScale(uint32_t units) const
 		{
-			return static_cast<uint32_t>(units * DPIScaleFactor);
+			const float scale = (DPIScaleFactor > 0.0f) ? DPIScaleFactor : 1.0f;
+			const long rounded = std::lround(static_cast<double>(units) * scale);
+			return rounded > 0 ? static_cast<uint32_t>(rounded) : 0u;
 		}
 
 		int ToScale(int units) const
 		{
-			return static_cast<int>(units * DPIScaleFactor);
+			const float scale = (DPIScaleFactor > 0.0f) ? DPIScaleFactor : 1.0f;
+			return static_cast<int>(std::lround(static_cast<double>(units) * scale));
 		}
 
 		float ToScale(float units) const
 		{
-			return units * DPIScaleFactor;
+			const float scale = (DPIScaleFactor > 0.0f) ? DPIScaleFactor : 1.0f;
+			return units * scale;
 		}
 
 		int ToDownwardScale(int units) const
 		{
-			return static_cast<int>(units / DPIScaleFactor);
+			const float scale = (DPIScaleFactor > 0.0f) ? DPIScaleFactor : 1.0f;
+			return static_cast<int>(std::lround(static_cast<double>(units) / scale));
 		}
 
 		uint32_t ToDownwardScale(uint32_t units) const
 		{
-			return static_cast<uint32_t>(units / DPIScaleFactor);
+			const float scale = (DPIScaleFactor > 0.0f) ? DPIScaleFactor : 1.0f;
+			const long rounded = std::lround(static_cast<double>(units) / scale);
+			return rounded > 0 ? static_cast<uint32_t>(rounded) : 0u;
 		}
 
-		Size ToScale(Berta::Size units) const
+		Size ToScale(const Berta::Size& units) const
 		{
-			return (units * DPIScaleFactor);
+			const float scale = (DPIScaleFactor > 0.0f) ? DPIScaleFactor : 1.0f;
+			return units * scale;
 		}
 
 		bool IsNative() const
@@ -163,7 +173,6 @@ namespace Berta
 
 		int GetHierarchyIndex() const;
 
-		bool IsBatching() const;
 		void MarkForBatching();
 
 		Rectangle GetViewportRect() const;

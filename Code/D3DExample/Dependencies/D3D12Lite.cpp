@@ -1022,7 +1022,7 @@ namespace D3D12Lite
                 continue;
             }
 
-            if (FAILED(D3D12CreateDevice(adapter, D3D_FEATURE_LEVEL_12_2, _uuidof(ID3D12Device), nullptr)))
+            if (FAILED(D3D12CreateDevice(adapter, D3D_FEATURE_LEVEL_12_1, _uuidof(ID3D12Device), nullptr)))
             {
                 continue;
             }
@@ -1043,7 +1043,7 @@ namespace D3D12Lite
 
         mDXGIFactory->EnumAdapters1(bestAdapterIndex, &adapter);
 
-        AssertIfFailed(D3D12CreateDevice(adapter, D3D_FEATURE_LEVEL_12_2, IID_PPV_ARGS(&mDevice)));
+        AssertIfFailed(D3D12CreateDevice(adapter, D3D_FEATURE_LEVEL_12_1, IID_PPV_ARGS(&mDevice)));
 
         D3D12MA::ALLOCATOR_DESC desc = {};
         desc.Flags = D3D12MA::ALLOCATOR_FLAG_NONE;

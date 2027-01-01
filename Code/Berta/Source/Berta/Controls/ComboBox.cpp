@@ -640,7 +640,7 @@ namespace Berta
 		auto& module = GetReactor().GetModule();
 		if (index < module.Count())
 		{
-			return {index, &module};	
+			return { index, &module };	
 		}
 		return {};
 	}

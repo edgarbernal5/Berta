@@ -29,6 +29,50 @@ namespace Berta
 					static_cast<LONG>((rectangle.Y + rectangle.Height) * scalingFactor)
 				};
 			}
+			
+			struct NonClientBorderSize
+		    {
+		        int Width{ 0 };
+		        int Height{ 0 };
+		    };
+
+		    NonClientBorderSize GetNonClientBorderSize(HWND hwnd) noexcept
+		    {
+		        ::RECT clientRect{};
+		        ::RECT windowRect{};
+		        if (!::GetClientRect(hwnd, &clientRect) || !::GetWindowRect(hwnd, &windowRect))
+		        {
+		            return {};
+		        }
+
+		        return {
+		            static_cast<int>((windowRect.right - windowRect.left) - clientRect.right),
+		            static_cast<int>((windowRect.bottom - windowRect.top) - clientRect.bottom)
+		        };
+		    }
+
+		    Berta::Rectangle GetMonitorWorkAreaFromHandle(HMONITOR hMonitor) noexcept
+		    {
+		        if (!hMonitor)
+		        {
+		            return {};
+		        }
+
+		        ::MONITORINFO monitorInfo{};
+		        monitorInfo.cbSize = sizeof(::MONITORINFO);
+		        if (!::GetMonitorInfo(hMonitor, &monitorInfo))
+		        {
+		            return {};
+		        }
+
+		        const auto& rcWork = monitorInfo.rcWork;
+		        return Berta::Rectangle{
+		            static_cast<int>(rcWork.left),
+		            static_cast<int>(rcWork.top),
+		            rcWork.right > rcWork.left ? static_cast<uint32_t>(rcWork.right - rcWork.left) : 0u,
+		            rcWork.bottom > rcWork.top ? static_cast<uint32_t>(rcWork.bottom - rcWork.top) : 0u
+		        };
+		    }
 		}
 #endif
 
@@ -466,26 +510,12 @@ namespace Berta
 		Rectangle GetMonitorWorkArea(NativeWindowHandle nativeHandle)
 		{
 #ifdef BT_PLATFORM_WINDOWS
-			if (nativeHandle.Handle)
+			if (!nativeHandle.Handle)
 			{
-				HMONITOR hMonitor = ::MonitorFromWindow(nativeHandle.Handle, MONITOR_DEFAULTTONEAREST);
-				if (hMonitor)
-				{
-					MONITORINFO monitorInfo{};
-					monitorInfo.cbSize = sizeof(MONITORINFO);
-					if (::GetMonitorInfo(hMonitor, &monitorInfo))
-					{
-						const auto& rcWork = monitorInfo.rcWork;
-						return Rectangle{
-							rcWork.left,
-							rcWork.top,
-							static_cast<uint32_t>(rcWork.right - rcWork.left),
-							static_cast<uint32_t>(rcWork.bottom - rcWork.top)
-						};
-					}
-				}
+				return {};
 			}
-			return {};
+
+			return GetMonitorWorkAreaFromHandle(::MonitorFromWindow(nativeHandle.Handle, MONITOR_DEFAULTTONEAREST));
 #else
 			return {};
 #endif
@@ -494,24 +524,8 @@ namespace Berta
 		Rectangle GetMonitorWorkArea(const Point& point)
 		{
 #ifdef BT_PLATFORM_WINDOWS
-			POINT pt = { point.X, point.Y };
-			HMONITOR hMonitor = ::MonitorFromPoint(pt, MONITOR_DEFAULTTONEAREST);
-			if (hMonitor)
-			{
-				MONITORINFO monitorInfo{};
-				monitorInfo.cbSize = sizeof(MONITORINFO);
-				if (::GetMonitorInfo(hMonitor, &monitorInfo))
-				{
-					const auto& rcWork = monitorInfo.rcWork;
-					return Rectangle{
-						rcWork.left,
-						rcWork.top,
-						static_cast<uint32_t>(rcWork.right - rcWork.left),
-						static_cast<uint32_t>(rcWork.bottom - rcWork.top)
-					};
-				}
-			}
-			return {};
+			::POINT pt{ point.X, point.Y };
+			return GetMonitorWorkAreaFromHandle(::MonitorFromPoint(pt, MONITOR_DEFAULTTONEAREST));
 #else
 			return {};
 #endif
@@ -607,7 +621,7 @@ namespace Berta
 		void SetFocusWindow(NativeWindowHandle nativeWindowHandle)
 		{
 #ifdef BT_PLATFORM_WINDOWS
-			if (nativeWindowHandle && nativeWindowHandle.Handle != ::GetFocus())
+			if (nativeWindowHandle && ::IsWindow(nativeWindowHandle.Handle) && nativeWindowHandle.Handle != ::GetFocus())
 			{
 				::SetFocus(nativeWindowHandle.Handle);
 			}

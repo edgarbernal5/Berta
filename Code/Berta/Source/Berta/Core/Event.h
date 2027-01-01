@@ -25,78 +25,139 @@ namespace Berta
 
     public:
         Event() : m_data(std::make_shared<Data>()) {}
-        Event(Event&& other) noexcept : Event() { *this = std::move(other); }
+        Event(Event&& other) noexcept = default;
         Event(const Event&) = default;
 
         Event& operator=(const Event&) = default;
-        Event& operator=(Event&& other) noexcept
+        Event& operator=(Event&& other) noexcept = default;
+
+        [[nodiscard]] EventHandlerId Connect(Handler handler) const
         {
-            std::swap(m_data, other.m_data);
-            return *this;
+            return AddHandler(std::move(handler));
         }
 
-        EventHandlerId Connect(const Handler& handler) const
+        [[nodiscard]] EventHandlerId ConnectFront(Handler handler) const
         {
-            return AddHandler(handler);
+            return AddFrontHandler(std::move(handler));
         }
 
-        EventHandlerId ConnectFront(const Handler& handler) const
+        [[nodiscard]] EventHandlerId ConnectOnce(Handler handler) const
         {
-            return AddFrontHandler(handler);
-        }
-
-        EventHandlerId ConnectOnce(const Handler& handler) const
-        {
-            return AddHandler(handler, true);
+            return AddHandler(std::move(handler), true);
         }
 
         void Disconnect(EventHandlerId id) const
         {
-            std::lock_guard<std::mutex> lock(m_data->ObserverMutex);
-            auto it = std::find_if(m_data->Observers.begin(), m_data->Observers.end(),
-                [&](auto& observer)
+            const auto data = m_data;
+            if (!data)
+            {
+                return;
+            }
+
+            std::scoped_lock lock(data->ObserverMutex);
+            auto it = std::find_if(data->Observers.begin(), data->Observers.end(),
+                [id](const StoredHandler& observer)
                 {
                     return observer.Id == id;
                 });
 
-            if (it != m_data->Observers.end())
+            if (it != data->Observers.end())
             {
-                m_data->Observers.erase(it);
+                data->Observers.erase(it);
             }
         }
 
-        size_t Length() const
+        [[nodiscard]] std::size_t Length() const
         {
-            std::lock_guard<std::mutex> lock(m_data->ObserverMutex);
-            return m_data->Observers.size();
+            const auto data = m_data;
+            if (!data)
+            {
+                return 0;
+            }
+
+            std::scoped_lock lock(data->ObserverMutex);
+            return data->Observers.size();
         }
 
         void Reset() const
         {
-            std::lock_guard<std::mutex> lock(m_data->ObserverMutex);
-            m_data->Observers.clear();
+            const auto data = m_data;
+            if (!data)
+            {
+                return;
+            }
+
+            std::scoped_lock lock(data->ObserverMutex);
+            data->Observers.clear();
         }
 
         void Emit(Argument& args) const
         {
-            std::vector<std::weak_ptr<Handler>> handlers;
+            const auto data = m_data;
+            if (!data)
             {
-                std::lock_guard<std::mutex> lock(m_data->ObserverMutex);
-                handlers.reserve(m_data->Observers.size());
-                std::transform(m_data->Observers.begin(), m_data->Observers.end(), std::back_inserter(handlers),
-                    [](auto& h) { return h.Callback; });
+                return;
             }
 
-            for (auto& weakCallback : handlers)
+            struct SnapshotEntry
             {
-                if (auto callback = weakCallback.lock())
+                EventHandlerId Id;
+                std::weak_ptr<Handler> Callback;
+                bool Once;
+            };
+
+            std::vector<SnapshotEntry> handlers;
+            {
+                std::scoped_lock lock(data->ObserverMutex);
+                handlers.reserve(data->Observers.size());
+                for (const auto& observer : data->Observers)
+                {
+                    if (!observer.Flags.Triggered)
+                    {
+                        handlers.emplace_back(SnapshotEntry{
+                            observer.Id,
+                            observer.Callback,
+                            observer.Flags.Once
+                        });
+                    }
+                }
+            }
+
+            for (const auto& entry : handlers)
+            {
+                std::shared_ptr<Handler> callback;
+                if (entry.Once)
+                {
+                    std::scoped_lock lock(data->ObserverMutex);
+                    auto it = std::find_if(data->Observers.begin(), data->Observers.end(),
+                        [id = entry.Id](const StoredHandler& observer)
+                        {
+                            return observer.Id == id && !observer.Flags.Triggered;
+                        });
+
+                    if (it != data->Observers.end())
+                    {
+                        it->Flags.Triggered = true;
+                        callback = std::move(it->Callback);
+                        data->Observers.erase(it);
+                    }
+                }
+                else
+                {
+                    callback = entry.Callback.lock();
+                }
+
+                if (callback)
                 {
                     (*callback)(args);
-                    
-                    /*if (args.Handled)
+
+                    if constexpr (requires { { args.Handled } -> std::convertible_to<bool>; })
                     {
-                        break; 
-                    }*/
+                        if (static_cast<bool>(args.Handled))
+                        {
+                            break;
+                        }
+                    }
                 }
             }
         }
@@ -110,7 +171,7 @@ namespace Berta
             {
                 bool Once : 1;
                 bool Triggered : 1;
-            }Flags;
+            } Flags;
         };
 
         using HandlerList = std::vector<StoredHandler>;
@@ -126,16 +187,20 @@ namespace Berta
 
         EventHandlerId AddHandler(Handler handler, bool once = false) const
         {
-            std::lock_guard<std::mutex> lock(m_data->ObserverMutex);
-            m_data->Observers.emplace_back(StoredHandler{ m_data->IdCounter, std::make_shared<Handler>(handler), {once, false} });
-            return m_data->IdCounter++;
+            const auto data = m_data;
+            std::scoped_lock lock(data->ObserverMutex);
+            const EventHandlerId id = data->IdCounter++;
+            data->Observers.emplace_back(StoredHandler{ id, std::make_shared<Handler>(std::move(handler)), { once, false } });
+            return id;
         }
 
         EventHandlerId AddFrontHandler(Handler handler, bool once = false) const
         {
-            std::lock_guard<std::mutex> lock(m_data->ObserverMutex);
-            m_data->Observers.emplace(m_data->Observers.begin(), StoredHandler{ m_data->IdCounter, std::make_shared<Handler>(handler), {once, false} });
-            return m_data->IdCounter++;
+            const auto data = m_data;
+            std::scoped_lock lock(data->ObserverMutex);
+            const EventHandlerId id = data->IdCounter++;
+            data->Observers.emplace(data->Observers.begin(), StoredHandler{ id, std::make_shared<Handler>(std::move(handler)), { once, false } });
+            return id;
         }
     };
 }

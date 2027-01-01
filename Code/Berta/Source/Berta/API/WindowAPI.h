@@ -24,51 +24,20 @@ namespace Berta
 		{
 #ifdef BT_PLATFORM_WINDOWS
 			HWND Handle{ nullptr };
-
-			constexpr bool operator<(const NativeWindowHandle& other) const
-			{
-				return Handle < other.Handle;
-			}
-
-			constexpr bool operator==(const NativeWindowHandle& other) const
-			{
-				return Handle == other.Handle;
-			}
-
-			constexpr bool operator!=(const NativeWindowHandle& other) const
-			{
-				return Handle != other.Handle;
-			}
-
-			/*constexpr bool operator==(const HWND& other) const
-			{
-				return Handle == other;
-			}
-
-			constexpr bool operator!=(const HWND& other) const
-			{
-				return Handle != other;
-			}*/
-
-			operator bool () const { return Handle != nullptr; }
 #else
-			constexpr bool operator<(const NativeWindowHandle& other) const
-			{
-				return false;
-		}
-
-			constexpr bool operator==(const NativeWindowHandle& other) const
-			{
-				return false;
-			}
-
-			constexpr bool operator!=(const NativeWindowHandle& other) const
-			{
-				return false;
-			}
-
-			operator bool() const { return false; }
+			std::uintptr_t Handle{ 0 };
 #endif
+
+			auto operator<=>(const NativeWindowHandle&) const = default;
+
+			operator bool() const noexcept
+			{
+#ifdef BT_PLATFORM_WINDOWS
+				return Handle != nullptr;
+#else
+				return Handle != 0;
+#endif
+			}
 		};
 
 		struct NativeWindowResult

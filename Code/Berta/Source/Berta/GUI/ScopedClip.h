@@ -34,14 +34,16 @@ namespace Berta
     {
         ScopedLayerClip(Graphics& graphics, ID2D1Geometry* geometry) : m_graphics(graphics), m_isLayer(geometry != nullptr)
         {
-            if (m_isLayer) {
+            if (m_isLayer)
+                {
                 m_graphics.SetGeometryClipping(geometry);
             }
         }
     
         ~ScopedLayerClip()
         {
-            if (m_isLayer) {
+            if (m_isLayer)
+            {
                 m_graphics.EndGeometryClipping();
             }
         }

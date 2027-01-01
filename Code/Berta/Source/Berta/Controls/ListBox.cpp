@@ -1136,7 +1136,7 @@ namespace Berta
 
 			GUI::MarkAsNeedUpdate(m_window);
 			
-			return{logicalIndex, &m_items};
+			return { logicalIndex, &m_items };
 		}
 
 		ListBoxItem Reactor::Module::Append(std::initializer_list<std::string> texts)
@@ -1147,7 +1147,7 @@ namespace Berta
 			
 			GUI::MarkAsNeedUpdate(m_window);
 			
-			return{logicalIndex, &m_items};
+			return { logicalIndex, &m_items };
 		}
 
 		ListBoxItem Reactor::Module::At(size_t index)
